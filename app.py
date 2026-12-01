@@ -165,4 +165,16 @@ if enviar:
         st.stop()
     if not np.isfinite(precio) or precio <= 0:
         st.warning('El modelo produjo una estimación no válida. Revisa las características; la regresión no garantiza precios positivos.')
-        st.
+        st.stop()
+    def cop(v):
+        return '$' + f'{v:,.0f}'.replace(',', '.') + ' COP'
+    st.divider()
+    m1,m2 = st.columns(2)
+    m1.metric('Precio estimado',cop(precio))
+    m2.metric('Precio estimado por m²',cop(precio/area))
+    st.caption('Estimación puntual del pipeline entrenado en Colab; no incluye intervalo de incertidumbre.')
+    with st.expander('Ver las variables enviadas al modelo'):
+        st.dataframe(entrada.T.rename(columns={0:'Valor'}).astype(str),use_container_width=True)
+
+st.divider()
+st.caption('Modelo: imputación + StandardScaler + OneHotEncoder + LinearRegression. No se entrena ni se necesita el CSV en esta aplicación.')
