@@ -6,6 +6,90 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title='Medellín Housing Lab', page_icon='🏠', layout='wide')
+
+# --- ESTILOS VISUALES PERSONALIZADOS (SOLO DISEÑO) ---
+st.markdown("""
+<style>
+    /* Fondo general y color de texto base */
+    .stApp {
+        background-color: #F4F7F6;
+        color: #1E293B;
+    }
+
+    /* Título principal */
+    h1 {
+        color: #0F3D3E !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.5px;
+    }
+
+    /* Subtítulos */
+    h2, h3 {
+        color: #134E4A !important;
+        font-weight: 700 !important;
+    }
+
+    /* Tarjeta del formulario */
+    [data-testid="stForm"] {
+        background-color: #FFFFFF;
+        border: 1px solid #DCE5E2;
+        border-radius: 14px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 14px rgba(15, 61, 62, 0.05);
+    }
+
+    /* Botón principal */
+    [data-testid="stFormSubmitButton"] button {
+        background-color: #0F766E !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        padding: 0.6rem 1.2rem !important;
+        transition: background-color 0.2s ease;
+    }
+    [data-testid="stFormSubmitButton"] button:hover {
+        background-color: #115E59 !important;
+    }
+
+    /* Tarjetas de métricas (Precio estimado y Precio por m²) */
+    [data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border-left: 5px solid #0F766E;
+        border-top: 1px solid #DCE5E2;
+        border-right: 1px solid #DCE5E2;
+        border-bottom: 1px solid #DCE5E2;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        box-shadow: 0 4px 12px rgba(15, 61, 62, 0.04);
+    }
+    [data-testid="stMetricLabel"] {
+        color: #475569 !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stMetricValue"] {
+        color: #0F3D3E !important;
+        font-weight: 800 !important;
+    }
+
+    /* Caja de información (st.info) */
+    [data-testid="stAlert"] {
+        background-color: #E6F4F1;
+        color: #0F3D3E;
+        border: 1px solid #99D5C9;
+        border-radius: 10px;
+    }
+
+    /* Expander */
+    [data-testid="stExpander"] {
+        background-color: #FFFFFF;
+        border: 1px solid #DCE5E2;
+        border-radius: 10px;
+    }
+</style>
+""", unsafe_allow_html=True)
+# -----------------------------------------------------
+
 MODEL_PATH = Path(__file__).resolve().parent / 'modelo_regresion.joblib'
 FEATURES = ['area_construida','estrato','habitaciones','banos','parqueaderos','antiguedad',
             'piso','ascensor','balcon','piscina','vigilancia','administracion','distancia_metro',
