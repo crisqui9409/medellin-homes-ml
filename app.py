@@ -7,88 +7,93 @@ import streamlit as st
 
 st.set_page_config(page_title='Medellín Housing Lab', page_icon='🏠', layout='wide')
 
-# --- ESTILOS VISUALES PERSONALIZADOS (SOLO DISEÑO) ---
+# --- ESTILOS VISUALES ALEGRES (SOLO DISEÑO) ---
 st.markdown("""
 <style>
-    /* Fondo general y color de texto base */
+    /* Fondo general cálido y luminoso */
     .stApp {
-        background-color: #F4F7F6;
+        background-color: #FFFDF9;
         color: #1E293B;
     }
 
-    /* Título principal */
+    /* Título principal con degradado alegre */
     h1 {
-        color: #0F3D3E !important;
+        background: linear-gradient(90deg, #FF6B35 0%, #F7931E 50%, #00A896 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
         font-weight: 800 !important;
         letter-spacing: -0.5px;
     }
 
     /* Subtítulos */
     h2, h3 {
-        color: #134E4A !important;
+        color: #008080 !important;
         font-weight: 700 !important;
     }
 
     /* Tarjeta del formulario */
     [data-testid="stForm"] {
         background-color: #FFFFFF;
-        border: 1px solid #DCE5E2;
-        border-radius: 14px;
+        border: 2px solid #FFE4D6;
+        border-radius: 16px;
         padding: 1.5rem;
-        box-shadow: 0 4px 14px rgba(15, 61, 62, 0.05);
+        box-shadow: 0 8px 20px rgba(255, 107, 53, 0.08);
     }
 
-    /* Botón principal */
+    /* Botón principal vibrante */
     [data-testid="stFormSubmitButton"] button {
-        background-color: #0F766E !important;
+        background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 100%) !important;
         color: #FFFFFF !important;
         border: none !important;
-        border-radius: 10px !important;
-        font-weight: 600 !important;
-        padding: 0.6rem 1.2rem !important;
-        transition: background-color 0.2s ease;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+        font-size: 1.05rem !important;
+        padding: 0.65rem 1.2rem !important;
+        box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     [data-testid="stFormSubmitButton"] button:hover {
-        background-color: #115E59 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
     }
 
     /* Tarjetas de métricas (Precio estimado y Precio por m²) */
     [data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border-left: 5px solid #0F766E;
-        border-top: 1px solid #DCE5E2;
-        border-right: 1px solid #DCE5E2;
-        border-bottom: 1px solid #DCE5E2;
-        border-radius: 12px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FFF8EB 100%);
+        border-left: 6px solid #FFB703;
+        border-top: 1px solid #FDE68A;
+        border-right: 1px solid #FDE68A;
+        border-bottom: 1px solid #FDE68A;
+        border-radius: 14px;
         padding: 1rem 1.25rem;
-        box-shadow: 0 4px 12px rgba(15, 61, 62, 0.04);
+        box-shadow: 0 6px 15px rgba(255, 183, 3, 0.12);
     }
     [data-testid="stMetricLabel"] {
-        color: #475569 !important;
-        font-weight: 600 !important;
+        color: #D97706 !important;
+        font-weight: 700 !important;
     }
     [data-testid="stMetricValue"] {
-        color: #0F3D3E !important;
+        color: #FF6B35 !important;
         font-weight: 800 !important;
     }
 
     /* Caja de información (st.info) */
     [data-testid="stAlert"] {
-        background-color: #E6F4F1;
-        color: #0F3D3E;
-        border: 1px solid #99D5C9;
-        border-radius: 10px;
+        background-color: #E0F7F4;
+        color: #006D62;
+        border: 1px solid #80DED2;
+        border-radius: 12px;
     }
 
     /* Expander */
     [data-testid="stExpander"] {
         background-color: #FFFFFF;
-        border: 1px solid #DCE5E2;
-        border-radius: 10px;
+        border: 1px solid #BAE6FD;
+        border-radius: 12px;
     }
 </style>
 """, unsafe_allow_html=True)
-# -----------------------------------------------------
+# ----------------------------------------------
 
 MODEL_PATH = Path(__file__).resolve().parent / 'modelo_regresion.joblib'
 FEATURES = ['area_construida','estrato','habitaciones','banos','parqueaderos','antiguedad',
@@ -160,16 +165,4 @@ if enviar:
         st.stop()
     if not np.isfinite(precio) or precio <= 0:
         st.warning('El modelo produjo una estimación no válida. Revisa las características; la regresión no garantiza precios positivos.')
-        st.stop()
-    def cop(v):
-        return '$' + f'{v:,.0f}'.replace(',', '.') + ' COP'
-    st.divider()
-    m1,m2 = st.columns(2)
-    m1.metric('Precio estimado',cop(precio))
-    m2.metric('Precio estimado por m²',cop(precio/area))
-    st.caption('Estimación puntual del pipeline entrenado en Colab; no incluye intervalo de incertidumbre.')
-    with st.expander('Ver las variables enviadas al modelo'):
-        st.dataframe(entrada.T.rename(columns={0:'Valor'}).astype(str),use_container_width=True)
-
-st.divider()
-st.caption('Modelo: imputación + StandardScaler + OneHotEncoder + LinearRegression. No se entrena ni se necesita el CSV en esta aplicación.')
+        st.
